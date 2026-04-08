@@ -50,7 +50,7 @@ export function SaveScenarioButton({
         onClick={() => setOpen(true)}
         className="inline-flex h-8 items-center rounded-full border border-border bg-surface-2 px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-surface-2/70 hover:text-foreground"
       >
-        Save this scenario
+        Save
       </button>
     );
   }
@@ -61,7 +61,7 @@ export function SaveScenarioButton({
         type="text"
         value={name}
         onChange={(e) => setName(e.target.value)}
-        placeholder="Name this plan…"
+        placeholder="Name this path…"
         autoFocus
         maxLength={40}
         className="h-8 rounded-full border border-border bg-background px-3 text-xs text-foreground outline-none focus:border-accent-emerald"

@@ -25,6 +25,14 @@
  *     is opened. Props: templateId. Tells us which templates resonate
  *     so Phase F can prioritize the next batch.
  *
+ *   landing_template_applied — fires when the user saves a scenario
+ *     from the template detail overlay. Props: templateId, deltaYears.
+ *     Tells us template interaction that crosses from browsing to
+ *     committed scenario-building.
+ *
+ *   landing_scenarios_opened — fires when the scenarios drawer opens.
+ *     Tells us revisit intent and ownership loop activation.
+ *
  * Usage:
  *   import { track } from '@/lib/analytics/track';
  *   track('landing_scenario_saved', { name: 'Plan A' });
@@ -34,7 +42,9 @@ export type AnalyticsEventName =
   | 'landing_scenario_changed'
   | 'landing_scenario_saved'
   | 'landing_scenario_shared'
-  | 'landing_template_clicked';
+  | 'landing_template_clicked'
+  | 'landing_template_applied'
+  | 'landing_scenarios_opened';
 
 export type AnalyticsProps = Record<string, string | number | boolean>;
 

@@ -164,7 +164,7 @@ function pickUnreachableFraming(inputs: FireInputs): Narrative {
     return {
       key: 'unreachable-starting-low',
       sentence:
-        'At these numbers, work stays mandatory. Push monthly savings up — the first $100k of net worth is the hardest.',
+        'At these numbers, freedom is still far. Push monthly savings up — the first $100k of net worth is the hardest.',
       ...colorTint('amber'),
     };
   }

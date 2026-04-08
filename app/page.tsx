@@ -42,7 +42,7 @@ export default function LandingPage() {
             transition={{ duration: 0.5 }}
             className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl"
           >
-            The day work becomes optional.
+            Find what you can keep. Watch it compound.
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 8 }}
@@ -50,7 +50,7 @@ export default function LandingPage() {
             transition={{ delay: 0.15, duration: 0.5 }}
             className="mx-auto mt-4 max-w-xl text-sm text-muted-foreground sm:text-base"
           >
-            Move the inputs. Watch your freedom date move.
+            Move the inputs. Turn small surplus into future freedom.
           </motion.p>
         </div>
 

@@ -129,6 +129,21 @@ function DetailBody({ template, baseline, onClose, onSaved }: DetailBodyProps) {
     : 'text-muted-foreground';
 
   function handleSave() {
+    const deltaYears =
+      Number.isFinite(baselineResult.freedomAge) &&
+      Number.isFinite(transformedResult.freedomAge)
+        ? Number(
+            (baselineResult.freedomAge - transformedResult.freedomAge).toFixed(
+              1,
+            ),
+          )
+        : -1;
+
+    track('landing_template_applied', {
+      templateId: template.id,
+      deltaYears,
+    });
+
     const snapshot = Number.isFinite(transformedResult.freedomAge)
       ? transformedResult.freedomAge
       : -1;
@@ -193,17 +208,19 @@ function DetailBody({ template, baseline, onClose, onSaved }: DetailBodyProps) {
         {/* Delta display */}
         <div className="mt-6 rounded-xl border border-border bg-background p-4">
           <div className="flex items-baseline justify-between text-xs text-muted-foreground">
-            <span>Baseline</span>
+            <span>Before this change</span>
             <span className="font-medium text-foreground">
               {formatFreedomAge(baselineResult.freedomAge)}
             </span>
           </div>
           <div className="mt-2 flex items-baseline justify-between text-xs text-muted-foreground">
-            <span>With this change</span>
+            <span>After applying template</span>
             <span className={`font-medium tabular-nums ${deltaClass}`}>
               {formatFreedomAge(transformedResult.freedomAge)}
-              <span className="ml-2 text-[10px]">({deltaText})</span>
             </span>
+          </div>
+          <div className="mt-2 text-[11px] text-muted-foreground">
+            Impact: <span className={`font-medium tabular-nums ${deltaClass}`}>{deltaText}</span>
           </div>
         </div>
 

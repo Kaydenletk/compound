@@ -15,7 +15,11 @@ import {
   getTemplate,
   type Template,
 } from './templates';
-import { DEFAULT_SCENARIO, type Scenario } from './types';
+import {
+  DEFAULT_SCENARIO,
+  SCENARIO_BOUNDS,
+  type Scenario,
+} from './types';
 
 describe('TEMPLATES', () => {
   it('exports exactly 3 templates for Phase E MVP', () => {
@@ -168,6 +172,65 @@ describe('purity (no mutation)', () => {
       const inputs = defaultTemplateInputs(template as Template);
       template.apply(baseline, inputs);
       expect(baseline).toEqual(snapshot);
+    }
+  });
+});
+
+describe('default template application quality', () => {
+  it('every template default inputs create a meaningful scenario change', () => {
+    for (const template of TEMPLATES) {
+      const defaults = defaultTemplateInputs(template);
+      const transformed = template.apply(DEFAULT_SCENARIO, defaults);
+
+      const changed =
+        transformed.monthlyContribution !==
+          DEFAULT_SCENARIO.monthlyContribution ||
+        transformed.annualSpend !== DEFAULT_SCENARIO.annualSpend;
+
+      expect(changed).toBe(true);
+    }
+  });
+
+  it('every template result stays within scenario bounds', () => {
+    for (const template of TEMPLATES) {
+      const transformed = template.apply(
+        DEFAULT_SCENARIO,
+        defaultTemplateInputs(template),
+      );
+
+      expect(transformed.currentAge).toBeGreaterThanOrEqual(
+        SCENARIO_BOUNDS.currentAge.min,
+      );
+      expect(transformed.currentAge).toBeLessThanOrEqual(
+        SCENARIO_BOUNDS.currentAge.max,
+      );
+      expect(transformed.currentNetWorth).toBeGreaterThanOrEqual(
+        SCENARIO_BOUNDS.currentNetWorth.min,
+      );
+      expect(transformed.currentNetWorth).toBeLessThanOrEqual(
+        SCENARIO_BOUNDS.currentNetWorth.max,
+      );
+      expect(transformed.monthlyContribution).toBeGreaterThanOrEqual(
+        SCENARIO_BOUNDS.monthlyContribution.min,
+      );
+      expect(transformed.monthlyContribution).toBeLessThanOrEqual(
+        SCENARIO_BOUNDS.monthlyContribution.max,
+      );
+      expect(transformed.returnRate).toBeGreaterThanOrEqual(
+        SCENARIO_BOUNDS.returnRate.min,
+      );
+      expect(transformed.returnRate).toBeLessThanOrEqual(
+        SCENARIO_BOUNDS.returnRate.max,
+      );
+
+      if (transformed.annualSpend != null) {
+        expect(transformed.annualSpend).toBeGreaterThanOrEqual(
+          SCENARIO_BOUNDS.annualSpend.min,
+        );
+        expect(transformed.annualSpend).toBeLessThanOrEqual(
+          SCENARIO_BOUNDS.annualSpend.max,
+        );
+      }
     }
   });
 });

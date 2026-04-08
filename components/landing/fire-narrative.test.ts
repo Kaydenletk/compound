@@ -84,6 +84,23 @@ describe('pickNarrative — unreachable', () => {
       expect(narrative.sentence).toMatch(/return/i);
     }
   });
+
+  it('always includes an actionable nudge when scenario is unreachable', () => {
+    const unreachableScenarios: FireInputs[] = [
+      { ...canonical, currentNetWorth: 0, monthlyContribution: 0 },
+      { ...canonical, currentNetWorth: 0, monthlyContribution: 100 },
+      { ...canonical, currentNetWorth: 100, monthlyContribution: 2_500, returnRate: 0.01 },
+    ];
+
+    for (const inputs of unreachableScenarios) {
+      const result = computeFire(inputs);
+      if (!Number.isFinite(result.yearsToFire)) {
+        const narrative = pickNarrative({ result, inputs });
+        expect(narrative.color).toBe('#F59E0B');
+        expect(narrative.sentence.toLowerCase()).toMatch(/try|bump|move/);
+      }
+    }
+  });
 });
 
 describe('pickNarrative — reachable pool', () => {

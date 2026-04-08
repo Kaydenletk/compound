@@ -198,6 +198,11 @@ export function FireCalculator() {
     setRefreshKey((k) => k + 1);
   };
 
+  const handleOpenScenarios = () => {
+    track('landing_scenarios_opened');
+    setDrawerOpen(true);
+  };
+
   const freedomAgeSnapshot = Number.isFinite(result.freedomAge)
     ? result.freedomAge
     : -1;
@@ -205,20 +210,25 @@ export function FireCalculator() {
   return (
     <div className="flex flex-col gap-6">
       {/* Actions bar: save + share + open drawer */}
-      <div className="flex flex-wrap items-center justify-end gap-2">
-        <SaveScenarioButton
-          scenario={scenario}
-          freedomAge={freedomAgeSnapshot}
-          onSaved={handleSaved}
-        />
-        <ShareScenarioButton />
-        <button
-          type="button"
-          onClick={() => setDrawerOpen(true)}
-          className="inline-flex h-8 items-center rounded-full border border-border bg-surface-2 px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-surface-2/70 hover:text-foreground"
-        >
-          Your scenarios
-        </button>
+      <div className="flex flex-col items-end gap-2">
+        <div className="flex flex-wrap items-center justify-end gap-2">
+          <SaveScenarioButton
+            scenario={scenario}
+            freedomAge={freedomAgeSnapshot}
+            onSaved={handleSaved}
+          />
+          <ShareScenarioButton />
+          <button
+            type="button"
+            onClick={handleOpenScenarios}
+            className="inline-flex h-8 items-center rounded-full border border-border bg-surface-2 px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-surface-2/70 hover:text-foreground"
+          >
+            Your scenarios
+          </button>
+        </div>
+        <div className="text-[11px] text-muted-foreground">
+          Build your own path: save, share, revisit.
+        </div>
       </div>
 
       {/* Top row: big number + chart side by side on desktop */}
@@ -235,6 +245,9 @@ export function FireCalculator() {
             </div>
             <div className="mt-3">
               <FreedomAge age={result.freedomAge} />
+            </div>
+            <div className="mt-3 text-xs leading-relaxed text-muted-foreground">
+              Small monthly surplus compounds into years of optional work.
             </div>
           </div>
           <FireNarrative result={result} inputs={inputs} />
