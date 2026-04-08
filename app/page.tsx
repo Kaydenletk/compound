@@ -25,6 +25,7 @@ import { Suspense } from 'react';
 
 import { FireCalculator } from '@/components/landing/fire-calculator';
 import { LandingCta } from '@/components/landing/landing-cta';
+import { LandingFooter } from '@/components/landing/landing-footer';
 import { LandingHeader } from '@/components/landing/landing-header';
 
 export default function LandingPage() {
@@ -70,6 +71,9 @@ export default function LandingPage() {
         <div className="mt-10">
           <LandingCta />
         </div>
+
+        {/* Trust + methodology footer — SEC reference + honesty disclaimer */}
+        <LandingFooter />
       </div>
     </main>
   );

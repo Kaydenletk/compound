@@ -35,6 +35,7 @@ import { ScenariosDrawer } from '@/components/landing/scenarios-drawer';
 import { ShareScenarioButton } from '@/components/landing/share-scenario-button';
 import { SliderInput } from '@/components/landing/slider-input';
 import { TemplateDetail } from '@/components/landing/template-detail';
+import { TrustBadge } from '@/components/landing/trust-badge';
 import { track } from '@/lib/analytics/track';
 import {
   DEFAULT_ANNUAL_SPEND,
@@ -305,6 +306,14 @@ export function FireCalculator() {
             step={0.01}
             format={formatPercent}
           />
+        </div>
+
+        {/* Trust signal — same formula as the SEC's official calculator.
+            Positioned at the bottom of the sliders card so users see it
+            at the "I just finished interacting, what's behind this?"
+            moment. Link opens investor.gov in a new tab. */}
+        <div className="mt-5 border-t border-border pt-4">
+          <TrustBadge />
         </div>
       </motion.div>
 
