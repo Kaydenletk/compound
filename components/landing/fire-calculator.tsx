@@ -29,6 +29,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { AssetCurveChart } from '@/components/landing/asset-curve-chart';
 import { FireNarrative } from '@/components/landing/fire-narrative';
 import { FreedomAge } from '@/components/landing/freedom-age';
+import { InvestSurplusRail } from '@/components/landing/invest-surplus-rail';
 import { SaveScenarioButton } from '@/components/landing/save-scenario-button';
 import { ScenarioTemplates } from '@/components/landing/scenario-templates';
 import { ScenariosDrawer } from '@/components/landing/scenarios-drawer';
@@ -329,6 +330,11 @@ export function FireCalculator() {
           <TrustBadge />
         </div>
       </motion.div>
+
+      <InvestSurplusRail
+        scenario={scenario}
+        yearsToFreedom={result.yearsToFire}
+      />
 
       {/* Life event template cards */}
       <ScenarioTemplates onOpen={setActiveTemplate} />

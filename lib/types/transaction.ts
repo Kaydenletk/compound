@@ -211,6 +211,34 @@ export interface InvestmentDoc {
   notes?: string;
 }
 
+export interface InvestmentPlanDoc {
+  amount: number;
+  cadence: 'monthly';
+  startMode: 'now' | 'next_payday';
+  nextRunAt: Date;
+  status: 'active' | 'paused';
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface GoalBucketDoc {
+  name: 'Emergency buffer' | 'Freedom fund' | 'Long-term growth' | string;
+  targetAmount: number;
+  linkedTickers: string[];
+  priority: number;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface ContributionEventDoc {
+  amount: number;
+  plannedFor: Date;
+  completedAt?: Date;
+  status: 'planned' | 'completed' | 'skipped';
+  investmentPlanId?: string;
+  createdAt: Date;
+}
+
 export interface DailyVerdictDoc {
   /** ISO date string matching the document ID, e.g. "2026-04-07" */
   date: string;

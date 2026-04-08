@@ -40,6 +40,33 @@ describe('track', () => {
     );
   });
 
+  it('logs investment events with attribution props in development', () => {
+    vi.stubEnv('NODE_ENV', 'development');
+    const debugSpy = vi.spyOn(console, 'debug').mockImplementation(() => {});
+
+    track('investment_plan_created', {
+      sessionId: 'session-1',
+      scenarioId: '30:50000:1500:70:default',
+      entryPoint: 'landing',
+      riskView: 'monthly',
+      amount: 300,
+      startMode: 'next_payday',
+    });
+
+    expect(debugSpy).toHaveBeenCalledWith(
+      '[analytics]',
+      'investment_plan_created',
+      {
+        sessionId: 'session-1',
+        scenarioId: '30:50000:1500:70:default',
+        entryPoint: 'landing',
+        riskView: 'monthly',
+        amount: 300,
+        startMode: 'next_payday',
+      },
+    );
+  });
+
   it('no-ops in production', () => {
     vi.stubEnv('NODE_ENV', 'production');
     const debugSpy = vi.spyOn(console, 'debug').mockImplementation(() => {});

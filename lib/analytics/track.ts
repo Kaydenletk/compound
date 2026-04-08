@@ -44,7 +44,12 @@ export type AnalyticsEventName =
   | 'landing_scenario_shared'
   | 'landing_template_clicked'
   | 'landing_template_applied'
-  | 'landing_scenarios_opened';
+  | 'landing_scenarios_opened'
+  | 'investment_quick_start_clicked'
+  | 'investment_precommit_offered'
+  | 'investment_precommit_accepted'
+  | 'investment_plan_created'
+  | 'investment_plan_kept_after_drawdown';
 
 export type AnalyticsProps = Record<string, string | number | boolean>;
 

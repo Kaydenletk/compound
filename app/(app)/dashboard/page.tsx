@@ -14,6 +14,7 @@
 
 import Link from 'next/link';
 
+import { InvestmentModule } from '@/components/dashboard/investment-module';
 import { PendingReviewBanner } from '@/components/review/pending-review-banner';
 import { useAuth } from '@/lib/hooks/use-auth';
 import { Button } from '@/components/ui/button';
@@ -26,18 +27,18 @@ export default function DashboardPage() {
 
   return (
     <main className="min-h-screen bg-background text-foreground">
-      <div className="mx-auto flex min-h-screen max-w-2xl flex-col gap-6 px-6 py-12">
+      <div className="mx-auto flex min-h-screen max-w-5xl flex-col gap-6 px-6 py-12">
         {/* Review banner — renders only when there are pending reviews */}
         <PendingReviewBanner />
 
         {/* Placeholder hero — replaced by the bento grid in Phase H */}
-        <div className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
+        <div className="flex flex-col items-center justify-center gap-6 text-center">
           <div className="space-y-2">
             <h1 className="text-4xl font-semibold tracking-tight">compound</h1>
             <p className="text-muted-foreground">Welcome back, {displayName}.</p>
           </div>
           <p className="text-sm text-muted-strong">
-            Phase C complete. The bento dashboard arrives in Phase H.
+            Turn kept cash into a calm monthly investment habit.
           </p>
           <div className="flex justify-center gap-2">
             <Link
@@ -57,6 +58,8 @@ export default function DashboardPage() {
             </Button>
           </div>
         </div>
+
+        <InvestmentModule />
       </div>
     </main>
   );

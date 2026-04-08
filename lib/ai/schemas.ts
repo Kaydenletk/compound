@@ -138,3 +138,23 @@ export const coachUserMessageSchema = z.object({
 });
 
 export type CoachUserMessage = z.infer<typeof coachUserMessageSchema>;
+
+// ── Investment coach output schema ──────────────────────────────────────────
+
+export const aiInvestmentCoachFocusEnum = z.enum([
+  'CASHFLOW',
+  'CONSISTENCY',
+  'RISK',
+  'COMPOUNDING',
+]);
+
+export const aiInvestmentCoachResponseSchema = z.object({
+  headline: z.string().min(6).max(80),
+  narrative: z.string().min(20).max(260),
+  action: z.string().min(6).max(120),
+  focus: aiInvestmentCoachFocusEnum,
+});
+
+export type AiInvestmentCoachResponse = z.infer<
+  typeof aiInvestmentCoachResponseSchema
+>;
