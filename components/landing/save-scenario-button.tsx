@@ -48,7 +48,7 @@ export function SaveScenarioButton({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex h-8 items-center rounded-full border border-[#262626] bg-[#141414] px-3 text-xs font-medium text-[#A3A3A3] transition-colors hover:bg-[#1a1a1a] hover:text-[#FAFAFA]"
+        className="inline-flex h-8 items-center rounded-full border border-border bg-surface-2 px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-surface-2/70 hover:text-foreground"
       >
         Save this scenario
       </button>
@@ -64,11 +64,11 @@ export function SaveScenarioButton({
         placeholder="Name this plan…"
         autoFocus
         maxLength={40}
-        className="h-8 rounded-full border border-[#262626] bg-[#0A0A0A] px-3 text-xs text-[#FAFAFA] outline-none focus:border-[#10B981]"
+        className="h-8 rounded-full border border-border bg-background px-3 text-xs text-foreground outline-none focus:border-accent-emerald"
       />
       <button
         type="submit"
-        className="inline-flex h-8 items-center rounded-full bg-[#10B981] px-3 text-xs font-medium text-[#0A0A0A] transition-colors hover:bg-[#10B981]/90"
+        className="inline-flex h-8 items-center rounded-full bg-accent-emerald px-3 text-xs font-medium text-primary-foreground transition-colors hover:bg-accent-emerald/90"
       >
         Save
       </button>
@@ -78,7 +78,7 @@ export function SaveScenarioButton({
           setName('');
           setOpen(false);
         }}
-        className="text-xs text-[#525252] hover:text-[#A3A3A3]"
+        className="text-xs text-muted-strong hover:text-muted-foreground"
       >
         Cancel
       </button>

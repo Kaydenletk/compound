@@ -31,10 +31,10 @@ export function AuthGate({ children }: AuthGateProps) {
   if (loading) {
     return (
       <div
-        className="min-h-screen bg-[#0A0A0A] flex items-center justify-center"
+        className="min-h-screen bg-background flex items-center justify-center"
         aria-busy="true"
       >
-        <div className="h-8 w-32 rounded-md bg-[#141414] animate-pulse" />
+        <div className="h-8 w-32 rounded-md bg-surface-2 animate-pulse" />
       </div>
     );
   }

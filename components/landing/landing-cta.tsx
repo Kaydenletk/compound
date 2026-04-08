@@ -30,23 +30,23 @@ export function LandingCta() {
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.6, duration: 0.5 }}
-      className="rounded-2xl border border-[#262626] bg-[#0F0F0F] p-8 text-center shadow-lg shadow-black/20"
+      className="rounded-2xl border border-border bg-card p-8 text-center shadow-lg shadow-black/20"
     >
       {loading && (
         <div className="flex flex-col items-center gap-4">
-          <div className="h-6 w-64 animate-pulse rounded bg-[#141414]" />
-          <div className="h-10 w-48 animate-pulse rounded bg-[#141414]" />
+          <div className="h-6 w-64 animate-pulse rounded bg-surface-2" />
+          <div className="h-10 w-48 animate-pulse rounded bg-surface-2" />
         </div>
       )}
 
       {!loading && !user && (
         <div className="flex flex-col items-center gap-4">
           <div className="space-y-2">
-            <h3 className="text-xl font-semibold text-[#FAFAFA]">
+            <h3 className="text-xl font-semibold text-foreground">
               This is an estimate. Want to see{' '}
-              <span className="text-[#10B981]">YOUR</span> real numbers?
+              <span className="text-accent-emerald">YOUR</span> real numbers?
             </h3>
-            <p className="text-sm text-[#A3A3A3]">
+            <p className="text-sm text-muted-foreground">
               Upload a bank statement. We&apos;ll map every dollar to the day
               your work becomes optional.
             </p>
@@ -54,7 +54,7 @@ export function LandingCta() {
           <GoogleSignInButton />
           <Link
             href="/upload"
-            className="text-xs text-[#A3A3A3] underline-offset-4 transition hover:text-[#FAFAFA] hover:underline"
+            className="text-xs text-muted-foreground underline-offset-4 transition hover:text-foreground hover:underline"
           >
             Or upload a statement →
           </Link>
@@ -64,10 +64,10 @@ export function LandingCta() {
       {!loading && user && (
         <div className="flex flex-col items-center gap-4">
           <div className="space-y-2">
-            <h3 className="text-xl font-semibold text-[#FAFAFA]">
+            <h3 className="text-xl font-semibold text-foreground">
               Ready to see YOUR real numbers?
             </h3>
-            <p className="text-sm text-[#A3A3A3]">
+            <p className="text-sm text-muted-foreground">
               Your dashboard has your real ratios. Upload a new statement to
               refresh them.
             </p>
@@ -75,13 +75,13 @@ export function LandingCta() {
           <div className="flex flex-col gap-2 sm:flex-row">
             <Link
               href="/dashboard"
-              className="inline-flex h-10 items-center justify-center rounded-lg bg-[#10B981] px-4 text-sm font-medium text-[#0A0A0A] transition-colors hover:bg-[#10B981]/90"
+              className="inline-flex h-10 items-center justify-center rounded-lg bg-accent-emerald px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-accent-emerald/90"
             >
               Go to your dashboard
             </Link>
             <Link
               href="/upload"
-              className="inline-flex h-10 items-center justify-center rounded-lg border border-[#262626] bg-[#0A0A0A] px-4 text-sm font-medium text-[#FAFAFA] transition-colors hover:bg-[#141414]"
+              className="inline-flex h-10 items-center justify-center rounded-lg border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:bg-surface-2"
             >
               Upload a new statement
             </Link>

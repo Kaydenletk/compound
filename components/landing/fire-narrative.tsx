@@ -56,17 +56,42 @@ interface FireNarrativeProps {
   inputs: FireInputs;
 }
 
+/**
+ * Narrative color variant. Resolved to Tailwind classes at render time
+ * so the narrative picker stays pure (no React dependency) AND the
+ * rendered color adapts to light/dark mode via CSS tokens.
+ */
+export type NarrativeVariant = 'emerald' | 'muted' | 'amber';
+
 interface Narrative {
   key: string;
   sentence: string;
+  /** Legacy hex (kept for tests); use `variant` in new code. */
   color: string;
+  variant: NarrativeVariant;
 }
 
+/**
+ * Legacy hex codes kept for test compatibility. New code should read
+ * `narrative.variant` and let FireNarrative resolve to a theme class.
+ */
 const COLOR = {
   emerald: '#10B981',
   muted: '#A3A3A3',
   amber: '#F59E0B',
 } as const;
+
+/**
+ * Helper that returns both the legacy hex and the new variant in a
+ * single spread. Lets every branch below write one line instead of
+ * two, and keeps the legacy color contract for the test grid.
+ */
+function colorTint(variant: NarrativeVariant): {
+  color: string;
+  variant: NarrativeVariant;
+} {
+  return { color: COLOR[variant], variant };
+}
 
 interface NarrativeContext {
   result: FireResult;
@@ -87,7 +112,7 @@ export function pickNarrative(ctx: NarrativeContext): Narrative {
       key: 'already-free',
       sentence:
         "You're already free at your current number. Push annual spend higher to plan a bigger life.",
-      color: COLOR.emerald,
+      ...colorTint('emerald'),
     };
   }
 
@@ -132,7 +157,7 @@ function pickUnreachableFraming(inputs: FireInputs): Narrative {
       key: 'unreachable-savings',
       sentence:
         "Freedom isn't reachable at this pace. Try bumping monthly savings to $500 — every $100 buys about 8 weeks sooner.",
-      color: COLOR.amber,
+      ...colorTint('amber'),
     };
   }
   if (currentNetWorth < 10_000 && monthlyContribution < 2_000) {
@@ -140,7 +165,7 @@ function pickUnreachableFraming(inputs: FireInputs): Narrative {
       key: 'unreachable-starting-low',
       sentence:
         'At these numbers, work stays mandatory. Push monthly savings up — the first $100k of net worth is the hardest.',
-      color: COLOR.amber,
+      ...colorTint('amber'),
     };
   }
   if (returnRate < 0.04) {
@@ -148,7 +173,7 @@ function pickUnreachableFraming(inputs: FireInputs): Narrative {
       key: 'unreachable-return',
       sentence:
         "At this return rate, compounding can't catch up. Try 6-7% (the long-run S&P 500 average after inflation).",
-      color: COLOR.amber,
+      ...colorTint('amber'),
     };
   }
   // Default: generic hope + savings nudge.
@@ -156,7 +181,7 @@ function pickUnreachableFraming(inputs: FireInputs): Narrative {
     key: 'unreachable-generic',
     sentence:
       "Freedom isn't reachable at this pace. Every $200 of monthly savings moves the date years closer.",
-    color: COLOR.amber,
+    ...colorTint('amber'),
   };
 }
 
@@ -192,7 +217,7 @@ function buildReachablePool(
     pool.push({
       key: 'goal-gradient-savings',
       sentence: `Every extra $100/month you save buys you about ${weeksPerHundred} weeks of freedom.`,
-      color: COLOR.emerald,
+      ...colorTint('emerald'),
     });
   }
 
@@ -205,7 +230,7 @@ function buildReachablePool(
     pool.push({
       key: 'goal-gradient-return',
       sentence: `Every 1% of return you earn moves your freedom about ${yearsPerPercent} years closer.`,
-      color: COLOR.emerald,
+      ...colorTint('emerald'),
     });
   }
 
@@ -214,7 +239,7 @@ function buildReachablePool(
     pool.push({
       key: 'mental-accounting-years',
       sentence: `$${monthlyContribution.toLocaleString('en-US')}/month for ${Math.round(yearsToFire)} years buys you ${yearsOfFreedom} years of your time back.`,
-      color: COLOR.emerald,
+      ...colorTint('emerald'),
     });
   }
 
@@ -223,43 +248,43 @@ function buildReachablePool(
     pool.push({
       key: 'compare-much-earlier',
       sentence: `${delta} years sooner than the default American path.`,
-      color: COLOR.emerald,
+      ...colorTint('emerald'),
     });
   } else if (delta > 5) {
     pool.push({
       key: 'compare-earlier',
       sentence: `${delta} years of your time back, earlier than the default.`,
-      color: COLOR.emerald,
+      ...colorTint('emerald'),
     });
   } else if (delta > 0) {
     pool.push({
       key: 'compare-slightly-earlier',
       sentence: `${delta} year${delta === 1 ? '' : 's'} earlier than the default American path.`,
-      color: COLOR.emerald,
+      ...colorTint('emerald'),
     });
   } else if (delta === 0) {
     pool.push({
       key: 'compare-on-time',
       sentence: "You're on the default American freedom timeline. One slider move changes that.",
-      color: COLOR.muted,
+      ...colorTint('muted'),
     });
   } else if (delta > -5) {
     pool.push({
       key: 'compare-slightly-later',
       sentence: `Freedom ${-delta} year${delta === -1 ? '' : 's'} later than the default — try raising monthly savings by $200.`,
-      color: COLOR.amber,
+      ...colorTint('amber'),
     });
   } else if (delta > -15) {
     pool.push({
       key: 'compare-later',
       sentence: `Freedom ${-delta} years later than the default. Try bumping savings by $300/month.`,
-      color: COLOR.amber,
+      ...colorTint('amber'),
     });
   } else {
     pool.push({
       key: 'compare-much-later',
       sentence: `At this pace, freedom arrives ${-delta} years after the default. Every $100 of monthly savings moves it closer.`,
-      color: COLOR.amber,
+      ...colorTint('amber'),
     });
   }
 
@@ -270,7 +295,7 @@ function buildReachablePool(
     pool.push({
       key: 'age-framed',
       sentence: `From age ${currentAge} to freedom at ${Math.round(freedomAge)} — ${Math.round(yearsToFire)} years of compounding ahead.`,
-      color: COLOR.emerald,
+      ...colorTint('emerald'),
     });
   }
 
@@ -279,7 +304,7 @@ function buildReachablePool(
     pool.push({
       key: 'fallback',
       sentence: `Freedom at ${Math.round(freedomAge)}.`,
-      color: COLOR.emerald,
+      ...colorTint('emerald'),
     });
   }
 
@@ -318,6 +343,16 @@ export function FireNarrative({ result, inputs }: FireNarrativeProps) {
     [result, inputs],
   );
 
+  // Map variant → Tailwind class. Theme-aware via CSS tokens so the
+  // narrative stays legible in both light and dark mode without
+  // per-component color logic.
+  const variantClass =
+    narrative.variant === 'emerald'
+      ? 'text-accent-emerald'
+      : narrative.variant === 'amber'
+        ? 'text-warning-amber'
+        : 'text-muted-foreground';
+
   return (
     <AnimatePresence mode="wait">
       <motion.p
@@ -326,8 +361,7 @@ export function FireNarrative({ result, inputs }: FireNarrativeProps) {
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -4 }}
         transition={{ duration: 0.2 }}
-        className="text-sm font-medium leading-snug"
-        style={{ color: narrative.color }}
+        className={`text-sm font-medium leading-snug ${variantClass}`}
       >
         {narrative.sentence}
       </motion.p>

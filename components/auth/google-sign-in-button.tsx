@@ -53,7 +53,7 @@ export function GoogleSignInButton({ className }: GoogleSignInButtonProps) {
         <span>{pending ? 'Signing in…' : 'Continue with Google'}</span>
       </Button>
       {error ? (
-        <p className="text-xs text-[#EF4444]" role="alert">
+        <p className="text-xs text-destructive" role="alert">
           {error}
         </p>
       ) : null}

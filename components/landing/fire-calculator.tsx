@@ -67,7 +67,7 @@ function formatAge(value: number): string {
 }
 
 const CARD_CLASS =
-  'rounded-2xl border border-[#262626] bg-[#0F0F0F] p-6 shadow-lg shadow-black/20';
+  'rounded-2xl border border-border bg-card p-6 shadow-lg shadow-black/20';
 
 export function FireCalculator() {
   const router = useRouter();
@@ -214,7 +214,7 @@ export function FireCalculator() {
         <button
           type="button"
           onClick={() => setDrawerOpen(true)}
-          className="inline-flex h-8 items-center rounded-full border border-[#262626] bg-[#141414] px-3 text-xs font-medium text-[#A3A3A3] transition-colors hover:bg-[#1a1a1a] hover:text-[#FAFAFA]"
+          className="inline-flex h-8 items-center rounded-full border border-border bg-surface-2 px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-surface-2/70 hover:text-foreground"
         >
           Your scenarios
         </button>
@@ -229,7 +229,7 @@ export function FireCalculator() {
           className={`${CARD_CLASS} lg:col-span-4 flex flex-col justify-between gap-6`}
         >
           <div>
-            <div className="text-xs uppercase tracking-wide text-[#A3A3A3]">
+            <div className="text-xs uppercase tracking-wide text-muted-foreground">
               Work becomes optional at
             </div>
             <div className="mt-3">
@@ -241,10 +241,10 @@ export function FireCalculator() {
 
         <div className={`${CARD_CLASS} lg:col-span-8`}>
           <div className="mb-2 flex items-baseline justify-between">
-            <span className="text-xs uppercase tracking-wide text-[#A3A3A3]">
+            <span className="text-xs uppercase tracking-wide text-muted-foreground">
               Your trajectory
             </span>
-            <span className="text-xs text-[#525252]">
+            <span className="text-xs text-muted-strong">
               Your number: ${(result.target / 1_000_000).toFixed(1)}M
             </span>
           </div>
@@ -262,7 +262,7 @@ export function FireCalculator() {
         transition={{ delay: 0.45, duration: 0.5 }}
         className={CARD_CLASS}
       >
-        <div className="mb-4 text-xs uppercase tracking-wide text-[#A3A3A3]">
+        <div className="mb-4 text-xs uppercase tracking-wide text-muted-foreground">
           Adjust your scenario
         </div>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">

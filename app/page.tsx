@@ -1,8 +1,8 @@
 /**
  * app/page.tsx — Public landing page (Phase D/E)
  *
- * Anyone visiting compound.app/ lands here on a dark, premium,
- * interactive FIRE calculator. Four sliders move the freedom date in
+ * Anyone visiting compound.app/ lands here on a premium interactive
+ * FIRE calculator (dark or light, theme follows OS preference). Four sliders move the freedom date in
  * real time; an asset curve animates; a narrative sentence swaps based
  * on earlier/later than the default American path. The whole thing is
  * the "game" that pulls visitors in before the sign-in ask.
@@ -29,7 +29,7 @@ import { LandingHeader } from '@/components/landing/landing-header';
 
 export default function LandingPage() {
   return (
-    <main className="min-h-screen bg-[#0A0A0A] text-[#FAFAFA]">
+    <main className="min-h-screen bg-background text-foreground">
       <LandingHeader />
 
       <div className="mx-auto w-full max-w-5xl px-4 pb-20 sm:px-6 lg:px-8">
@@ -39,7 +39,7 @@ export default function LandingPage() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="text-3xl font-bold tracking-tight text-[#FAFAFA] sm:text-4xl lg:text-5xl"
+            className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl"
           >
             The day work becomes optional.
           </motion.h1>
@@ -47,7 +47,7 @@ export default function LandingPage() {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15, duration: 0.5 }}
-            className="mx-auto mt-4 max-w-xl text-sm text-[#A3A3A3] sm:text-base"
+            className="mx-auto mt-4 max-w-xl text-sm text-muted-foreground sm:text-base"
           >
             Move the inputs. Watch your freedom date move.
           </motion.p>
@@ -60,7 +60,7 @@ export default function LandingPage() {
             layout shift. */}
         <Suspense
           fallback={
-            <div className="h-[560px] animate-pulse rounded-2xl border border-[#262626] bg-[#0F0F0F]" />
+            <div className="h-[560px] animate-pulse rounded-2xl border border-border bg-card" />
           }
         >
           <FireCalculator />

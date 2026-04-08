@@ -36,7 +36,7 @@ export function ScenarioTemplates({ onOpen }: ScenarioTemplatesProps) {
       transition={{ delay: 0.55, duration: 0.5 }}
       className="flex flex-col gap-4"
     >
-      <div className="text-xs uppercase tracking-wide text-[#A3A3A3]">
+      <div className="text-xs uppercase tracking-wide text-muted-foreground">
         Try a what-if
       </div>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -45,15 +45,15 @@ export function ScenarioTemplates({ onOpen }: ScenarioTemplatesProps) {
             key={template.id}
             type="button"
             onClick={() => handleClick(template)}
-            className="group flex h-full flex-col items-start gap-2 rounded-xl border border-[#262626] bg-[#0F0F0F] p-4 text-left transition-colors hover:border-[#10B981]/40 hover:bg-[#141414]"
+            className="group flex h-full flex-col items-start gap-2 rounded-xl border border-border bg-card p-4 text-left transition-colors hover:border-accent-emerald/40 hover:bg-surface-2"
           >
-            <div className="text-sm font-medium leading-snug text-[#FAFAFA]">
+            <div className="text-sm font-medium leading-snug text-foreground">
               {template.question}
             </div>
-            <div className="text-[11px] text-[#A3A3A3] leading-relaxed">
+            <div className="text-[11px] text-muted-foreground leading-relaxed">
               {template.description}
             </div>
-            <div className="mt-auto text-[11px] font-medium text-[#10B981] group-hover:text-[#10B981]">
+            <div className="mt-auto text-[11px] font-medium text-accent-emerald">
               Try it →
             </div>
           </button>

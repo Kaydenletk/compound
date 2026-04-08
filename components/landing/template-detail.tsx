@@ -118,12 +118,15 @@ function DetailBody({ template, baseline, onClose, onSaved }: DetailBodyProps) {
     baselineResult.freedomAge,
     transformedResult.freedomAge,
   );
-  const deltaColor =
+  // Emerald when the template improves the freedom date, muted otherwise.
+  // Theme-aware via Tailwind classes instead of inline hex.
+  const deltaIsImprovement =
     Number.isFinite(baselineResult.freedomAge) &&
     Number.isFinite(transformedResult.freedomAge) &&
-    transformedResult.freedomAge < baselineResult.freedomAge
-      ? '#10B981'
-      : '#A3A3A3';
+    transformedResult.freedomAge < baselineResult.freedomAge;
+  const deltaClass = deltaIsImprovement
+    ? 'text-accent-emerald'
+    : 'text-muted-foreground';
 
   function handleSave() {
     const snapshot = Number.isFinite(transformedResult.freedomAge)
@@ -155,16 +158,16 @@ function DetailBody({ template, baseline, onClose, onSaved }: DetailBodyProps) {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 20, scale: 0.95 }}
         transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-        className="fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-[#262626] bg-[#0F0F0F] p-6 shadow-2xl"
+        className="fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-border bg-card p-6 shadow-2xl"
       >
         <header className="mb-5">
-          <div className="text-xs uppercase tracking-wide text-[#A3A3A3]">
+          <div className="text-xs uppercase tracking-wide text-muted-foreground">
             {template.label}
           </div>
-          <h3 className="mt-2 text-xl font-semibold text-[#FAFAFA]">
+          <h3 className="mt-2 text-xl font-semibold text-foreground">
             {template.question}
           </h3>
-          <p className="mt-2 text-xs text-[#A3A3A3] leading-relaxed">
+          <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
             {template.description}
           </p>
         </header>
@@ -188,19 +191,16 @@ function DetailBody({ template, baseline, onClose, onSaved }: DetailBodyProps) {
         </div>
 
         {/* Delta display */}
-        <div className="mt-6 rounded-xl border border-[#262626] bg-[#0A0A0A] p-4">
-          <div className="flex items-baseline justify-between text-xs text-[#A3A3A3]">
+        <div className="mt-6 rounded-xl border border-border bg-background p-4">
+          <div className="flex items-baseline justify-between text-xs text-muted-foreground">
             <span>Baseline</span>
-            <span className="font-medium text-[#FAFAFA]">
+            <span className="font-medium text-foreground">
               {formatFreedomAge(baselineResult.freedomAge)}
             </span>
           </div>
-          <div className="mt-2 flex items-baseline justify-between text-xs text-[#A3A3A3]">
+          <div className="mt-2 flex items-baseline justify-between text-xs text-muted-foreground">
             <span>With this change</span>
-            <span
-              className="font-medium tabular-nums"
-              style={{ color: deltaColor }}
-            >
+            <span className={`font-medium tabular-nums ${deltaClass}`}>
               {formatFreedomAge(transformedResult.freedomAge)}
               <span className="ml-2 text-[10px]">({deltaText})</span>
             </span>
@@ -212,14 +212,14 @@ function DetailBody({ template, baseline, onClose, onSaved }: DetailBodyProps) {
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex h-8 items-center rounded-full px-3 text-xs font-medium text-[#A3A3A3] transition-colors hover:text-[#FAFAFA]"
+            className="inline-flex h-8 items-center rounded-full px-3 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
             Cancel
           </button>
           <button
             type="button"
             onClick={handleSave}
-            className="inline-flex h-8 items-center rounded-full bg-[#10B981] px-3 text-xs font-medium text-[#0A0A0A] transition-colors hover:bg-[#10B981]/90"
+            className="inline-flex h-8 items-center rounded-full bg-accent-emerald px-3 text-xs font-medium text-primary-foreground transition-colors hover:bg-accent-emerald/90"
           >
             Save as new scenario
           </button>

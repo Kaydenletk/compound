@@ -13,16 +13,16 @@ import { GoogleSignInButton } from '@/components/auth/google-sign-in-button';
 
 export function SignInPrompt() {
   return (
-    <main className="min-h-screen bg-[#0A0A0A] text-[#FAFAFA] flex items-center justify-center p-8">
+    <main className="min-h-screen bg-background text-foreground flex items-center justify-center p-8">
       <div className="max-w-sm w-full text-center space-y-8">
         <div className="space-y-3">
           <h1 className="text-5xl font-bold tracking-tight">compound</h1>
-          <p className="text-base text-[#A3A3A3]">
+          <p className="text-base text-muted-foreground">
             See how today&apos;s spending shapes tomorrow&apos;s freedom.
           </p>
         </div>
         <GoogleSignInButton />
-        <p className="text-xs text-[#A3A3A3]/70 leading-relaxed">
+        <p className="text-xs text-muted-foreground/70 leading-relaxed">
           Your data stays private. Upload a bank statement to see your
           ratios, asset curve, and your freedom date.
         </p>

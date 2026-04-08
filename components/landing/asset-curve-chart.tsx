@@ -5,13 +5,23 @@
  * FIRE calculator. Accepts pre-computed {age, netWorth} points so it can
  * stay stateless — all scenario logic lives upstream in FireCalculator.
  *
- * Visual spec matches Compound's dark design system:
- *   - Emerald stroke + gradient fill (matches everything else on brand)
- *   - Subtle neutral axes (stroke #525252) with no axis lines
+ * Visual spec:
+ *   - Emerald stroke + gradient fill (Compound brand, same in both
+ *     light and dark mode — #10B981 works against both #0A0A0A and
+ *     #FAFAF9 backgrounds, so no theme branching needed for the chart
+ *     line itself).
+ *   - Neutral axis ticks: hardcoded mid-gray that reads OK against
+ *     both background modes. Pragmatic decision — fully theme-aware
+ *     Recharts requires reading CSS vars via getComputedStyle which
+ *     is fragile and adds a mount round-trip. The current shade is
+ *     dim enough to not clash in either mode.
  *   - Dashed vertical reference line at the freedom age (if finite),
- *     labeled "FIRE" so the user knows where the magic happens
+ *     labeled "FIRE".
  *   - Mount animation via Framer Motion so the whole chart eases in
- *     instead of popping on first paint
+ *     instead of popping on first paint.
+ *
+ * Tooltip DOM wrapper uses theme tokens (bg-card/text-foreground/etc)
+ * so it adapts to light mode even though the chart body stays neutral.
  *
  * Slider drag re-renders use Recharts' built-in `animationDuration` to
  * keep the line smooth without debouncing the slider itself.
@@ -71,11 +81,11 @@ function ChartTooltip({
     Math.abs(point.age - Math.round(freedomAge)) <= 0.5;
 
   return (
-    <div className="rounded-lg border border-[#262626] bg-[#0A0A0A]/95 px-3 py-2 text-xs shadow-xl backdrop-blur">
-      <div className="font-medium text-[#FAFAFA]">Age {point.age}</div>
-      <div className="text-[#A3A3A3]">{formatCompactDollar(point.netWorth)}</div>
+    <div className="rounded-lg border border-border bg-card/95 px-3 py-2 text-xs shadow-xl backdrop-blur">
+      <div className="font-medium text-foreground">Age {point.age}</div>
+      <div className="text-muted-foreground">{formatCompactDollar(point.netWorth)}</div>
       {isFireRow && (
-        <div className="mt-1 text-[#10B981]">your freedom point</div>
+        <div className="mt-1 text-accent-emerald">your freedom point</div>
       )}
     </div>
   );

@@ -36,14 +36,14 @@ export function FreedomAge({ age }: FreedomAgeProps) {
 
   if (!Number.isFinite(age)) {
     return (
-      <div className="text-7xl font-bold tabular-nums text-[#525252] leading-none">
+      <div className="text-7xl font-bold tabular-nums text-muted-strong leading-none">
         —
       </div>
     );
   }
 
   return (
-    <motion.span className="text-7xl font-bold tabular-nums text-[#FAFAFA] leading-none">
+    <motion.span className="text-7xl font-bold tabular-nums text-foreground leading-none">
       {rounded}
     </motion.span>
   );

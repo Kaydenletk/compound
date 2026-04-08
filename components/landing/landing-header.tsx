@@ -17,6 +17,7 @@
 
 import Link from 'next/link';
 
+import { ThemeToggle } from '@/components/theme-toggle';
 import { useAuth } from '@/lib/hooks/use-auth';
 
 export function LandingHeader() {
@@ -26,20 +27,22 @@ export function LandingHeader() {
     <header className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-5 sm:px-6 lg:px-8">
       <Link
         href="/"
-        className="text-lg font-semibold tracking-tight text-[#FAFAFA] transition-opacity hover:opacity-80"
+        className="text-lg font-semibold tracking-tight text-foreground transition-opacity hover:opacity-80"
       >
         compound
       </Link>
 
       <div className="flex items-center gap-3 text-sm">
+        <ThemeToggle />
+
         {loading && (
-          <div className="h-8 w-40 animate-pulse rounded-lg bg-[#141414]" />
+          <div className="h-8 w-40 animate-pulse rounded-lg bg-surface-2" />
         )}
 
         {!loading && !user && (
           <Link
             href="/sign-in"
-            className="inline-flex h-8 items-center rounded-lg border border-[#262626] bg-[#0F0F0F] px-3 text-sm font-medium text-[#FAFAFA] transition-colors hover:bg-[#141414]"
+            className="inline-flex h-8 items-center rounded-lg border border-border bg-card px-3 text-sm font-medium text-foreground transition-colors hover:bg-surface-2"
           >
             Continue with Google →
           </Link>
@@ -47,12 +50,12 @@ export function LandingHeader() {
 
         {!loading && user && (
           <>
-            <span className="hidden text-xs text-[#A3A3A3] sm:inline">
+            <span className="hidden text-xs text-muted-foreground sm:inline">
               Welcome, {user.displayName?.split(' ')[0] ?? 'friend'}
             </span>
             <Link
               href="/dashboard"
-              className="inline-flex h-8 items-center rounded-lg bg-[#10B981] px-3 text-sm font-medium text-[#0A0A0A] transition-colors hover:bg-[#10B981]/90"
+              className="inline-flex h-8 items-center rounded-lg bg-accent-emerald px-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-accent-emerald/90"
             >
               Go to your dashboard →
             </Link>

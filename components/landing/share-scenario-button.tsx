@@ -39,7 +39,7 @@ export function ShareScenarioButton() {
     <button
       type="button"
       onClick={handleClick}
-      className="inline-flex h-8 items-center rounded-full border border-[#262626] bg-[#141414] px-3 text-xs font-medium text-[#A3A3A3] transition-colors hover:bg-[#1a1a1a] hover:text-[#FAFAFA]"
+      className="inline-flex h-8 items-center rounded-full border border-border bg-surface-2 px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-surface-2/70 hover:text-foreground"
     >
       {copied ? '✓ Link copied' : 'Share'}
     </button>

@@ -38,10 +38,10 @@ export function SliderInput({
   return (
     <div className="flex w-full flex-col gap-2">
       <div className="flex items-baseline justify-between">
-        <span className="text-xs uppercase tracking-wide text-[#A3A3A3]">
+        <span className="text-xs uppercase tracking-wide text-muted-foreground">
           {label}
         </span>
-        <span className="text-sm font-medium tabular-nums text-[#FAFAFA]">
+        <span className="text-sm font-medium tabular-nums text-foreground">
           {format(value)}
         </span>
       </div>

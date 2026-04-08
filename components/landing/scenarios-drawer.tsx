@@ -104,16 +104,16 @@ function DrawerBody({ onClose, onLoad }: DrawerBodyProps) {
         animate={{ x: 0 }}
         exit={{ x: '100%' }}
         transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-        className="fixed right-0 top-0 z-50 flex h-full w-full max-w-sm flex-col border-l border-[#262626] bg-[#0A0A0A] shadow-2xl"
+        className="fixed right-0 top-0 z-50 flex h-full w-full max-w-sm flex-col border-l border-border bg-background shadow-2xl"
       >
-        <header className="flex items-center justify-between border-b border-[#262626] px-5 py-4">
-          <h2 className="text-sm font-semibold tracking-wide text-[#FAFAFA]">
+        <header className="flex items-center justify-between border-b border-border px-5 py-4">
+          <h2 className="text-sm font-semibold tracking-wide text-foreground">
             Your scenarios
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="text-xs text-[#A3A3A3] hover:text-[#FAFAFA]"
+            className="text-xs text-muted-foreground hover:text-foreground"
             aria-label="Close scenarios drawer"
           >
             Close
@@ -123,10 +123,10 @@ function DrawerBody({ onClose, onLoad }: DrawerBodyProps) {
         <div className="flex-1 overflow-y-auto p-5">
           {scenarios.length === 0 ? (
             <div className="flex flex-col items-center justify-center gap-3 py-16 text-center">
-              <div className="text-sm font-medium text-[#FAFAFA]">
+              <div className="text-sm font-medium text-foreground">
                 No scenarios saved yet.
               </div>
-              <p className="max-w-xs text-xs text-[#A3A3A3] leading-relaxed">
+              <p className="max-w-xs text-xs text-muted-foreground leading-relaxed">
                 Drag any slider on the calculator and your first scenario
                 auto-saves as &quot;Untitled 1&quot;. You can rename, fork,
                 or delete it anytime.
@@ -137,40 +137,40 @@ function DrawerBody({ onClose, onLoad }: DrawerBodyProps) {
               {scenarios.map((s) => (
                 <li
                   key={s.id}
-                  className="rounded-xl border border-[#262626] bg-[#141414] p-4"
+                  className="rounded-xl border border-border bg-surface-2 p-4"
                 >
                   <div className="mb-1 flex items-baseline justify-between gap-2">
-                    <div className="truncate text-sm font-medium text-[#FAFAFA]">
+                    <div className="truncate text-sm font-medium text-foreground">
                       {s.name}
                     </div>
-                    <div className="shrink-0 text-xs text-[#10B981]">
+                    <div className="shrink-0 text-xs text-accent-emerald">
                       {Number.isFinite(s.freedomAge) && s.freedomAge > 0
                         ? `freedom at ${Math.round(s.freedomAge)}`
                         : '—'}
                     </div>
                   </div>
-                  <div className="text-[10px] uppercase tracking-wide text-[#525252]">
+                  <div className="text-[10px] uppercase tracking-wide text-muted-strong">
                     {new Date(s.createdAt).toLocaleDateString()}
                   </div>
                   <div className="mt-3 flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => handleLoad(s)}
-                      className="inline-flex h-7 items-center rounded-full bg-[#10B981] px-3 text-[11px] font-medium text-[#0A0A0A] transition-colors hover:bg-[#10B981]/90"
+                      className="inline-flex h-7 items-center rounded-full bg-accent-emerald px-3 text-[11px] font-medium text-primary-foreground transition-colors hover:bg-accent-emerald/90"
                     >
                       Load
                     </button>
                     <button
                       type="button"
                       onClick={() => handleFork(s.id)}
-                      className="inline-flex h-7 items-center rounded-full border border-[#262626] bg-[#0A0A0A] px-3 text-[11px] font-medium text-[#A3A3A3] transition-colors hover:bg-[#141414] hover:text-[#FAFAFA]"
+                      className="inline-flex h-7 items-center rounded-full border border-border bg-background px-3 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-surface-2 hover:text-foreground"
                     >
                       Fork
                     </button>
                     <button
                       type="button"
                       onClick={() => handleDelete(s.id)}
-                      className="ml-auto text-[11px] text-[#525252] hover:text-[#EF4444]"
+                      className="ml-auto text-[11px] text-muted-strong hover:text-destructive"
                       aria-label={`Delete ${s.name}`}
                     >
                       Delete
