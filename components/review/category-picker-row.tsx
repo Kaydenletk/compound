@@ -38,22 +38,22 @@ const BUCKETS: Array<{
   {
     value: Bucket.ASSET,
     label: 'Asset',
-    activeClass: 'border-[#10B981] bg-[#10B981]/15 text-[#10B981]',
+    activeClass: 'border-accent-emerald bg-accent-emerald/15 text-accent-emerald',
   },
   {
     value: Bucket.INCOME,
     label: 'Income',
-    activeClass: 'border-[#10B981]/50 bg-[#10B981]/10 text-[#10B981]',
+    activeClass: 'border-accent-emerald/50 bg-accent-emerald/10 text-accent-emerald',
   },
   {
     value: Bucket.EXPENSE,
     label: 'Expense',
-    activeClass: 'border-[#F59E0B] bg-[#F59E0B]/15 text-[#F59E0B]',
+    activeClass: 'border-warning-amber bg-warning-amber/15 text-warning-amber',
   },
   {
     value: Bucket.LIABILITY,
     label: 'Liability',
-    activeClass: 'border-[#EF4444] bg-[#EF4444]/15 text-[#EF4444]',
+    activeClass: 'border-destructive bg-destructive/15 text-destructive',
   },
 ];
 
@@ -76,22 +76,22 @@ export function CategoryPickerRow({
       : item.merchantRaw;
 
   return (
-    <div className="space-y-3 rounded-lg border border-[#262626] bg-[#0A0A0A] px-4 py-3">
+    <div className="space-y-3 rounded-lg border border-border bg-background px-4 py-3">
       {/* Merchant identity line */}
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <div
-            className="truncate font-mono text-xs text-[#FAFAFA]"
+            className="truncate font-mono text-xs text-foreground"
             title={item.merchantRaw}
           >
             {truncated}
           </div>
-          <div className="mt-1 text-[11px] text-[#525252]">
+          <div className="mt-1 text-[11px] text-muted-strong">
             {item.occurrenceCount} transaction
             {item.occurrenceCount === 1 ? '' : 's'} ·{' '}
             <span
               className={
-                item.totalAmount >= 0 ? 'text-[#10B981]' : 'text-[#EF4444]'
+                item.totalAmount >= 0 ? 'text-accent-emerald' : 'text-destructive'
               }
             >
               {formatAmount(item.totalAmount)}
@@ -115,7 +115,7 @@ export function CategoryPickerRow({
                 'rounded-md border px-2 py-1.5 text-xs font-medium transition-colors',
                 active
                   ? b.activeClass
-                  : 'border-[#262626] bg-transparent text-[#A3A3A3] hover:border-[#525252] hover:text-[#FAFAFA]',
+                  : 'border-border bg-transparent text-muted-foreground hover:border-muted-strong hover:text-foreground',
               )}
             >
               {b.label}
@@ -133,9 +133,9 @@ export function CategoryPickerRow({
             onChange({ ...decision, subcategory: e.target.value })
           }
           placeholder="Subcategory (optional, e.g. food_delivery)"
-          className="flex-1 rounded-md border border-[#262626] bg-transparent px-3 py-1.5 text-xs text-[#FAFAFA] outline-none placeholder:text-[#525252] focus:border-[#10B981]/50"
+          className="flex-1 rounded-md border border-border bg-transparent px-3 py-1.5 text-xs text-foreground outline-none placeholder:text-muted-strong focus:border-accent-emerald/50"
         />
-        <label className="flex items-center gap-2 whitespace-nowrap text-[11px] text-[#A3A3A3]">
+        <label className="flex items-center gap-2 whitespace-nowrap text-[11px] text-muted-foreground">
           <input
             type="checkbox"
             checked={decision.saveAsRule}

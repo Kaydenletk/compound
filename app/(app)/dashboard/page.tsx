@@ -25,7 +25,7 @@ export default function DashboardPage() {
   const displayName = user?.displayName ?? user?.email ?? 'friend';
 
   return (
-    <main className="min-h-screen bg-[#0A0A0A] text-[#FAFAFA]">
+    <main className="min-h-screen bg-background text-foreground">
       <div className="mx-auto flex min-h-screen max-w-2xl flex-col gap-6 px-6 py-12">
         {/* Review banner — renders only when there are pending reviews */}
         <PendingReviewBanner />
@@ -34,21 +34,21 @@ export default function DashboardPage() {
         <div className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
           <div className="space-y-2">
             <h1 className="text-4xl font-semibold tracking-tight">compound</h1>
-            <p className="text-[#A3A3A3]">Welcome back, {displayName}.</p>
+            <p className="text-muted-foreground">Welcome back, {displayName}.</p>
           </div>
-          <p className="text-sm text-[#525252]">
+          <p className="text-sm text-muted-strong">
             Phase C complete. The bento dashboard arrives in Phase H.
           </p>
           <div className="flex justify-center gap-2">
             <Link
               href="/upload"
-              className="inline-flex h-8 items-center rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/80"
+              className="inline-flex h-8 items-center rounded-lg bg-accent-emerald px-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-accent-emerald/90"
             >
               Upload a statement
             </Link>
             <Link
               href="/review"
-              className="inline-flex h-8 items-center rounded-lg border border-[#262626] px-3 text-sm font-medium text-[#FAFAFA] transition-colors hover:bg-[#141414]"
+              className="inline-flex h-8 items-center rounded-lg border border-border px-3 text-sm font-medium text-foreground transition-colors hover:bg-surface-2"
             >
               Review queue
             </Link>

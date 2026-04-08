@@ -191,7 +191,7 @@ export default function UploadPage() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-[#0A0A0A] text-[#FAFAFA]">
+    <main className="min-h-screen bg-background text-foreground">
       <div className="mx-auto flex max-w-2xl flex-col gap-6 px-6 py-12">
         {/* Header */}
         <div className="flex items-center justify-between">
@@ -199,7 +199,7 @@ export default function UploadPage() {
             <h1 className="text-2xl font-semibold tracking-tight">
               Upload a statement
             </h1>
-            <p className="mt-1 text-sm text-[#A3A3A3]">
+            <p className="mt-1 text-sm text-muted-foreground">
               Drop a Bank of America checking PDF. Everything stays in your
               account.
             </p>
@@ -215,9 +215,9 @@ export default function UploadPage() {
         )}
 
         {phase.kind === 'parsing' && (
-          <div className="rounded-xl border border-[#262626] bg-[#141414] px-6 py-12 text-center">
-            <div className="mx-auto h-6 w-24 animate-pulse rounded bg-[#262626]" />
-            <p className="mt-4 text-sm text-[#A3A3A3]">
+          <div className="rounded-xl border border-border bg-surface-2 px-6 py-12 text-center">
+            <div className="mx-auto h-6 w-24 animate-pulse rounded bg-border" />
+            <p className="mt-4 text-sm text-muted-foreground">
               Parsing your statement…
             </p>
           </div>
@@ -235,23 +235,23 @@ export default function UploadPage() {
         )}
 
         {phase.kind === 'committing' && (
-          <div className="rounded-xl border border-[#262626] bg-[#141414] px-6 py-12 text-center">
-            <div className="mx-auto h-6 w-24 animate-pulse rounded bg-[#262626]" />
-            <p className="mt-4 text-sm text-[#A3A3A3]">
+          <div className="rounded-xl border border-border bg-surface-2 px-6 py-12 text-center">
+            <div className="mx-auto h-6 w-24 animate-pulse rounded bg-border" />
+            <p className="mt-4 text-sm text-muted-foreground">
               Saving to your account…
             </p>
           </div>
         )}
 
         {phase.kind === 'done' && (
-          <div className="space-y-4 rounded-xl border border-[#10B981]/30 bg-[#10B981]/5 px-6 py-8 text-center">
-            <div className="text-sm uppercase tracking-wide text-[#10B981]">
+          <div className="space-y-4 rounded-xl border border-accent-emerald/30 bg-accent-emerald/5 px-6 py-8 text-center">
+            <div className="text-sm uppercase tracking-wide text-accent-emerald">
               Success
             </div>
             <div className="text-lg font-medium">
               Imported {phase.result.written} transactions
             </div>
-            <div className="space-y-1 text-xs text-[#A3A3A3]">
+            <div className="space-y-1 text-xs text-muted-foreground">
               {phase.result.skipped > 0 && (
                 <div>
                   {phase.result.skipped} duplicate
@@ -278,11 +278,11 @@ export default function UploadPage() {
         )}
 
         {phase.kind === 'error' && (
-          <div className="space-y-3 rounded-xl border border-[#EF4444]/30 bg-[#EF4444]/5 px-6 py-6">
-            <div className="text-sm font-semibold text-[#EF4444]">
+          <div className="space-y-3 rounded-xl border border-destructive/30 bg-destructive/5 px-6 py-6">
+            <div className="text-sm font-semibold text-destructive">
               Something went wrong
             </div>
-            <p className="text-sm text-[#A3A3A3]">{phase.message}</p>
+            <p className="text-sm text-muted-foreground">{phase.message}</p>
             <Button
               variant="outline"
               size="sm"

@@ -132,16 +132,16 @@ export function CategoryPickerModal({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        className="max-h-[85vh] sm:max-w-2xl bg-[#141414] text-[#FAFAFA] ring-1 ring-[#262626] overflow-hidden flex flex-col"
+        className="max-h-[85vh] sm:max-w-2xl bg-surface-2 text-foreground ring-1 ring-border overflow-hidden flex flex-col"
         showCloseButton={false}
       >
         <DialogHeader>
           <DialogTitle className="text-lg font-semibold">
             Categorize{' '}
-            <span className="text-[#10B981]">{totalCount}</span> unknown
+            <span className="text-accent-emerald">{totalCount}</span> unknown
             merchant{totalCount === 1 ? '' : 's'}
           </DialogTitle>
-          <p className="mt-1 text-xs text-[#A3A3A3]">
+          <p className="mt-1 text-xs text-muted-foreground">
             Assign a bucket to each merchant. Check &quot;Remember rule&quot; to
             auto-classify them on future imports.
           </p>
@@ -162,20 +162,20 @@ export function CategoryPickerModal({
             />
           ))}
           {totalCount === 0 && (
-            <div className="py-12 text-center text-sm text-[#525252]">
+            <div className="py-12 text-center text-sm text-muted-strong">
               Nothing to review.
             </div>
           )}
         </div>
 
         {error && (
-          <div className="rounded-md border border-[#EF4444]/30 bg-[#EF4444]/5 px-3 py-2 text-xs text-[#EF4444]">
+          <div className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">
             {error}
           </div>
         )}
 
-        <div className="flex items-center justify-between border-t border-[#262626] pt-3">
-          <div className="text-xs text-[#525252]">
+        <div className="flex items-center justify-between border-t border-border pt-3">
+          <div className="text-xs text-muted-strong">
             {decidedCount} of {totalCount} decided
           </div>
           <div className="flex gap-2">

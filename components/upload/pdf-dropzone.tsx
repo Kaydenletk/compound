@@ -57,32 +57,32 @@ export function PdfDropzone({ onFile, disabled = false }: PdfDropzoneProps) {
         className={cn(
           'flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed px-8 py-12 text-center transition-colors',
           // Base state
-          'border-[#262626] bg-[#141414]',
+          'border-border bg-surface-2',
           // Drag hover
           isDragActive &&
             !isDragReject &&
-            'border-[#10B981] bg-[#10B981]/5',
+            'border-accent-emerald bg-accent-emerald/5',
           // Drag reject (wrong type)
-          isDragReject && 'border-[#EF4444] bg-[#EF4444]/5',
+          isDragReject && 'border-destructive bg-destructive/5',
           // Disabled
           disabled && 'cursor-not-allowed opacity-50',
-          !disabled && 'cursor-pointer hover:border-[#10B981]/60 hover:bg-[#10B981]/5',
+          !disabled && 'cursor-pointer hover:border-accent-emerald/60 hover:bg-accent-emerald/5',
         )}
       >
         <input {...getInputProps()} />
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#10B981]/10 text-[#10B981]">
+        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent-emerald/10 text-accent-emerald">
           <UploadIcon />
         </div>
         {isDragActive ? (
-          <p className="text-sm font-medium text-[#FAFAFA]">
+          <p className="text-sm font-medium text-foreground">
             {isDragReject ? 'This file type is not supported' : 'Drop to upload'}
           </p>
         ) : (
           <div className="space-y-1">
-            <p className="text-sm font-medium text-[#FAFAFA]">
+            <p className="text-sm font-medium text-foreground">
               Drop a PDF here, or click to browse
             </p>
-            <p className="text-xs text-[#525252]">
+            <p className="text-xs text-muted-strong">
               Bank of America checking statements only (for now)
             </p>
           </div>
@@ -90,7 +90,7 @@ export function PdfDropzone({ onFile, disabled = false }: PdfDropzoneProps) {
       </div>
 
       {rejection && (
-        <p className="text-xs text-[#EF4444]" role="alert">
+        <p className="text-xs text-destructive" role="alert">
           {rejection.errors[0]?.message ?? 'File rejected.'}
         </p>
       )}

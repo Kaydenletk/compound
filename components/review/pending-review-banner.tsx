@@ -33,25 +33,25 @@ export function PendingReviewBanner() {
       <button
         type="button"
         onClick={() => setModalOpen(true)}
-        className="group flex w-full items-center justify-between gap-4 rounded-xl border border-[#F59E0B]/30 bg-[#F59E0B]/5 px-5 py-3 text-left transition-colors hover:bg-[#F59E0B]/10"
+        className="group flex w-full items-center justify-between gap-4 rounded-xl border border-warning-amber/30 bg-warning-amber/5 px-5 py-3 text-left transition-colors hover:bg-warning-amber/10"
       >
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F59E0B]/15 text-[#F59E0B]">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-warning-amber/15 text-warning-amber">
             <WarningIcon />
           </div>
           <div>
-            <div className="text-sm font-medium text-[#FAFAFA]">
+            <div className="text-sm font-medium text-foreground">
               {reviews.length} merchant{reviews.length === 1 ? '' : 's'} need
               your review
             </div>
-            <div className="text-xs text-[#A3A3A3]">
+            <div className="text-xs text-muted-foreground">
               {totalPendingTransactions} transaction
               {totalPendingTransactions === 1 ? '' : 's'} waiting to be
               categorized
             </div>
           </div>
         </div>
-        <div className="text-xs text-[#F59E0B] group-hover:text-[#F59E0B]/80">
+        <div className="text-xs text-warning-amber group-hover:text-warning-amber/80">
           Review now →
         </div>
       </button>

@@ -79,13 +79,13 @@ export function BankDetectorPreview({
     statement.checksumDelta.otherSubtractions > 0.01;
 
   return (
-    <Card className="bg-[#141414] text-[#FAFAFA] ring-1 ring-[#262626]">
+    <Card className="bg-surface-2 text-foreground ring-1 ring-border">
       <CardHeader className="px-5">
         <div className="flex items-center justify-between gap-3">
           <CardTitle className="text-base font-semibold">
             Statement preview
           </CardTitle>
-          <Badge variant="outline" className="border-[#10B981]/30 bg-[#10B981]/10 text-[#10B981]">
+          <Badge variant="outline" className="border-accent-emerald/30 bg-accent-emerald/10 text-accent-emerald">
             {parserName}
           </Badge>
         </div>
@@ -93,48 +93,48 @@ export function BankDetectorPreview({
 
       <CardContent className="space-y-5 px-5 text-sm">
         {/* Metadata grid */}
-        <div className="grid grid-cols-2 gap-x-6 gap-y-2 text-[#A3A3A3]">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-2 text-muted-foreground">
           <div>
-            <div className="text-xs uppercase tracking-wide text-[#525252]">
+            <div className="text-xs uppercase tracking-wide text-muted-strong">
               Period
             </div>
-            <div className="text-[#FAFAFA]">
+            <div className="text-foreground">
               {formatDate(statement.periodStart)} – {formatDate(statement.periodEnd)}
             </div>
           </div>
           <div>
-            <div className="text-xs uppercase tracking-wide text-[#525252]">
+            <div className="text-xs uppercase tracking-wide text-muted-strong">
               Account
             </div>
-            <div className="font-mono text-[#FAFAFA]">
+            <div className="font-mono text-foreground">
               {statement.accountNumberMasked}
             </div>
           </div>
         </div>
 
         {/* Row counts */}
-        <div className="grid grid-cols-3 gap-3 rounded-lg bg-[#0A0A0A] p-4 ring-1 ring-[#262626]">
+        <div className="grid grid-cols-3 gap-3 rounded-lg bg-background p-4 ring-1 ring-border">
           <Stat label="Deposits" value={sectionCounts.deposits} />
           <Stat label="Card debits" value={sectionCounts.cardSubtractions} />
           <Stat label="Other" value={sectionCounts.otherSubtractions} />
         </div>
 
         {/* Pipeline summary */}
-        <div className="flex items-center justify-between rounded-lg border border-[#262626] bg-[#0A0A0A] px-4 py-3">
+        <div className="flex items-center justify-between rounded-lg border border-border bg-background px-4 py-3">
           <div>
-            <div className="text-xs uppercase tracking-wide text-[#525252]">
+            <div className="text-xs uppercase tracking-wide text-muted-strong">
               After classification
             </div>
-            <div className="text-sm text-[#FAFAFA]">
-              <span className="font-semibold text-[#10B981]">
+            <div className="text-sm text-foreground">
+              <span className="font-semibold text-accent-emerald">
                 {pipeline.autoCount} auto-categorized
               </span>
               {' · '}
               <span
                 className={
                   pipeline.reviewCount > 0
-                    ? 'font-semibold text-[#F59E0B]'
-                    : 'text-[#A3A3A3]'
+                    ? 'font-semibold text-warning-amber'
+                    : 'text-muted-foreground'
                 }
               >
                 {pipeline.reviewCount} need review
@@ -142,10 +142,10 @@ export function BankDetectorPreview({
             </div>
           </div>
           <div className="text-right">
-            <div className="text-xs uppercase tracking-wide text-[#525252]">
+            <div className="text-xs uppercase tracking-wide text-muted-strong">
               Total
             </div>
-            <div className="font-mono text-[#FAFAFA]">
+            <div className="font-mono text-foreground">
               {statement.transactions.length} rows
             </div>
           </div>
@@ -153,18 +153,18 @@ export function BankDetectorPreview({
 
         {/* Checksum warnings */}
         {(hasChecksumDrift || statement.warnings.length > 0) && (
-          <div className="rounded-lg border border-[#F59E0B]/30 bg-[#F59E0B]/5 px-4 py-3">
-            <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-[#F59E0B]">
+          <div className="rounded-lg border border-warning-amber/30 bg-warning-amber/5 px-4 py-3">
+            <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-warning-amber">
               Warnings
             </div>
             {hasChecksumDrift && (
-              <div className="text-xs text-[#A3A3A3]">
+              <div className="text-xs text-muted-foreground">
                 Parsed totals differ from statement totals by more than a cent.
                 Some rows may be missing.
               </div>
             )}
             {statement.warnings.map((w, i) => (
-              <div key={i} className="text-xs text-[#A3A3A3]">
+              <div key={i} className="text-xs text-muted-foreground">
                 · {w}
               </div>
             ))}
@@ -176,16 +176,16 @@ export function BankDetectorPreview({
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
-            className="text-xs text-[#525252] hover:text-[#A3A3A3]"
+            className="text-xs text-muted-strong hover:text-muted-foreground"
           >
             {expanded ? '▾ Hide sample rows' : '▸ Show sample rows'}
           </button>
           {expanded && (
-            <div className="space-y-1 rounded-lg bg-[#0A0A0A] p-3 font-mono text-xs ring-1 ring-[#262626]">
+            <div className="space-y-1 rounded-lg bg-background p-3 font-mono text-xs ring-1 ring-border">
               {statement.transactions.slice(0, 5).map((t, i) => (
                 <div key={i} className="flex items-baseline justify-between gap-3">
-                  <div className="truncate text-[#A3A3A3]">
-                    <span className="text-[#525252]">
+                  <div className="truncate text-muted-foreground">
+                    <span className="text-muted-strong">
                       {t.date.toLocaleDateString('en-US', {
                         month: '2-digit',
                         day: '2-digit',
@@ -197,7 +197,7 @@ export function BankDetectorPreview({
                   </div>
                   <div
                     className={
-                      t.amount >= 0 ? 'text-[#10B981]' : 'text-[#EF4444]'
+                      t.amount >= 0 ? 'text-accent-emerald' : 'text-destructive'
                     }
                   >
                     {formatCurrency(t.amount)}
@@ -209,7 +209,7 @@ export function BankDetectorPreview({
         </div>
       </CardContent>
 
-      <div className="flex justify-end gap-2 border-t border-[#262626] px-5 pt-3">
+      <div className="flex justify-end gap-2 border-t border-border px-5 pt-3">
         <Button
           variant="ghost"
           onClick={onCancel}
@@ -228,10 +228,10 @@ export function BankDetectorPreview({
 function Stat({ label, value }: { label: string; value: number }) {
   return (
     <div>
-      <div className="text-xs uppercase tracking-wide text-[#525252]">
+      <div className="text-xs uppercase tracking-wide text-muted-strong">
         {label}
       </div>
-      <div className="font-mono text-xl text-[#FAFAFA]">{value}</div>
+      <div className="font-mono text-xl text-foreground">{value}</div>
     </div>
   );
 }

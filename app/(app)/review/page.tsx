@@ -24,14 +24,14 @@ export default function ReviewPage() {
   const [modalOpen, setModalOpen] = useState(true);
 
   return (
-    <main className="min-h-screen bg-[#0A0A0A] text-[#FAFAFA]">
+    <main className="min-h-screen bg-background text-foreground">
       <div className="mx-auto flex max-w-2xl flex-col gap-6 px-6 py-12">
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-semibold tracking-tight">
               Review queue
             </h1>
-            <p className="mt-1 text-sm text-[#A3A3A3]">
+            <p className="mt-1 text-sm text-muted-foreground">
               Categorize unknown merchants so Compound can auto-classify them
               next time.
             </p>
@@ -42,20 +42,20 @@ export default function ReviewPage() {
         </div>
 
         {loading && (
-          <div className="rounded-xl border border-[#262626] bg-[#141414] px-6 py-8 text-center text-sm text-[#525252]">
+          <div className="rounded-xl border border-border bg-surface-2 px-6 py-8 text-center text-sm text-muted-strong">
             Loading review queue…
           </div>
         )}
 
         {!loading && reviews.length === 0 && (
-          <div className="rounded-xl border border-[#10B981]/30 bg-[#10B981]/5 px-6 py-12 text-center">
-            <div className="text-sm uppercase tracking-wide text-[#10B981]">
+          <div className="rounded-xl border border-accent-emerald/30 bg-accent-emerald/5 px-6 py-12 text-center">
+            <div className="text-sm uppercase tracking-wide text-accent-emerald">
               All clear
             </div>
             <div className="mt-2 text-lg font-medium">
               No merchants waiting for review.
             </div>
-            <p className="mt-2 text-xs text-[#A3A3A3]">
+            <p className="mt-2 text-xs text-muted-foreground">
               Upload another statement and Compound will only bring back the
               merchants it doesn&apos;t recognize.
             </p>
@@ -71,12 +71,12 @@ export default function ReviewPage() {
         )}
 
         {!loading && reviews.length > 0 && (
-          <div className="rounded-xl border border-[#F59E0B]/30 bg-[#F59E0B]/5 px-6 py-5">
-            <div className="text-sm font-medium text-[#FAFAFA]">
+          <div className="rounded-xl border border-warning-amber/30 bg-warning-amber/5 px-6 py-5">
+            <div className="text-sm font-medium text-foreground">
               {reviews.length} merchant
               {reviews.length === 1 ? '' : 's'} waiting
             </div>
-            <p className="mt-1 text-xs text-[#A3A3A3]">
+            <p className="mt-1 text-xs text-muted-foreground">
               Click below to open the picker.
             </p>
             <div className="mt-3">
